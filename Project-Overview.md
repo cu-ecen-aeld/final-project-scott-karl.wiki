@@ -1,6 +1,6 @@
 # Overview
 
-## Design Goals and Motivation
+## Project Goals and Motivation
 
 This project builds upon previous `Advanced Embedded Linux Development Specialization` coursework to create a complete communication pipeline from a remote client to an LCD display. Key goals include:
 
@@ -53,7 +53,7 @@ I plan to buy the hardware myself and will not require borrowing boards from the
 
 # Open Source Projects Used
 
-No additional open source projects will be used beyond the base platform Yocto packages.
+No open source projects will be used (aside from Yocto itself).
 
 # Previously Discussed Content
 
@@ -95,6 +95,14 @@ The Yocto build recipes in the final-project repository will reference the imple
 
 No additional repositories will be used.
 
-# Schedule Page
+## Group Overview
+
+This is not a group project.
+
+### Team project members
+
+- **Scott Karl**: Signle team member responsible for all aspects of the project including design, implementation, testing, and documentation.
+
+## Schedule Page
 
 [Final Project Schedule](https://github.com/users/scott-karl/projects/1)
