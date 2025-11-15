@@ -1,45 +1,100 @@
-TBD: Fill in all sections below, Writing "N/A" if a section is not applicable to your project.
-
 # Overview
-TBD: Add your project overview, including goals and motivation.
-Include at least one block diagram showing all hardware components and interactions.
 
+## Design Goals and Motivation
+
+This project builds upon previous `Advanced Embedded Linux Development Specialization` coursework to create a complete communication pipeline from a remote client to an LCD display. Key goals include:
+
+- Implement an end-to-end system where a remote client sends strings that are displayed on an I2C LCD connected to the Raspberry Pi
+- Develop a custom I2C display kernel driver with actual hardware communication using supported commands from the LCD's datasheet (set address, write byte operations)
+- Create a Windows client application that interfaces with the Raspberry Pi server
+
+## System Block Diagram
+
+> **Note:** Requires a Markdown viewer that supports Mermaid diagrams (e.g., GitHub, VS Code with Markdown Preview, or similar).
+
+```mermaid
+graph LR
+    subgraph Windows["Windows Computer"]
+        ClientApp["Client App"]
+    end
+    
+    subgraph RaspberryPi["Raspberry Pi 5"]
+        subgraph UserSpace["User Space"]
+            UserServer["Server App"]
+        end
+        
+        subgraph KernelSpace["Kernel Space"]
+            CharDev["Char Device Driver"]
+            I2CDev["I2C Device Driver"]
+        end
+        
+        subgraph Hardware["Hardware"]
+            I2CBus["I2C Bus"]
+            LCD["LCD Display"]
+        end
+    end
+    
+    ClientApp -->|TCP/IP| UserServer
+    UserServer --> CharDev
+    CharDev --> I2CDev
+    I2CDev -->|I2C Protocol| I2CBus
+    I2CBus --> LCD
+```
 
 # Target Build System
-TBD: Mention whether you plan to use buildroot or Yocto.
+
+This project will use **Yocto** as the build system.
 
 # Hardware Platform
-TBD: Mention hardware platform you plan to use.  Include additional detail about how you plan to support with your build platform, including links to relevant documentation, if not in the list of currently [Supported Hardware](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Supported-Hardware-Platforms).
 
-TBD: Mention the number and type of boards you would like to borrow from the department for your project or if you plan to source the hardware yourself.
+The target hardware platform is a **Raspberry Pi 5** with an I2C LCD display connected to the I2C bus. The Raspberry Pi is included in the list of currently [Supported Hardware](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Supported-Hardware-Platforms).
+
+I plan to buy the hardware myself and will not require borrowing boards from the department.
 
 # Open Source Projects Used
-TBD: Mention any open source project content you intend to use with the project, beyond the base platform buildroot/yocto packages already used in assignments.
+
+No additional open source projects will be used beyond the base platform Yocto packages.
 
 # Previously Discussed Content
-TBD: Mention any content covered in previous assignments, lectures, or book sections you plan to use with the project as a basis. For instance, if you plan to use the aesdsocket or aesdchar componets either partially or completely.
+
+This project leverages work from my previous class assignments, specifically from [assignment-9-scott-karl repository](https://github.com/cu-ecen-aeld/assignment-9-scott-karl) and [assignments-3-and-later-skarl1192 repository](https://github.com/cu-ecen-aeld/assignments-3-and-later-skarl1192), which includes:
+
+- **User-space server application**: Socket-based server for accepting client connections and handling data transmission
+- **aesdchar character device kernel module**: Character device driver for interfacing between user space and kernel space
+
+These components were covered in previous assignments/lectures. Both the socket server and character device kernel module will be modified to support this project's goals.
 
 # New Content
-TBD: Mention the new content you plan to cover with your assignment, separating between items we've discussed in class already but not included in previous assignments and items we have not yet discussed in class.
+
+## Content Discussed in Class
+
+- User-space server application communicating with character-device kernel module
+
+## New Content Not Yet Discussed in Class
+
+- **I2C Bus Communication & Display Driver Development**: Custom kernel driver for interfacing with I2C LCD hardware
+- **Windows Client Application**:Cross-platform client development for connecting to the embedded server
+- **Complete Hardware I/O Pipeline**: Full integration from network socket through kernel space to physical hardware output
 
 # Shared Material
-TBD: Detail any portion of the project leveraged from other coursework or using [components from previous semesters](https://github.com/cu-ecen-5013/buildroot-assignments-base/wiki) by yourself or others.
+
+See the [Previously Discussed Content](#previously-discussed-content) section for details on shared material from previous coursework.
 
 # Source Code Organization
-TBD: Modify the content below:
 
-Buildroot or Yocto Repository will be hosted at [TBD]
+The Yocto build system and project wiki will be hosted in this repository: [final-project-scott-karl](https://github.com/cu-ecen-aeld/final-project-scott-karl)
 
-ApplicationX code will be hosted in in a repository at [TBD]
+All application implementations will be hosted in the repository: [assignments-3-and-later-skarl1192](https://github.com/cu-ecen-aeld/assignments-3-and-later-skarl1192), which will contain:
 
-We request X additional repositories for application Y and Z.
+- Windows Client application
+- Raspberry Pi server application
+- aesdchar character device kernel module
+- I2C display kernel module
 
-# Group Overview
-TBD: Fill in this section for group projects, delete it for individual projects
+The Yocto build recipes in the final-project repository will reference the implementations in the assignments repository.
 
-## Team project members:
-
-TBD: list members.  List high level role in the project for each member
+No additional repositories will be used.
 
 # Schedule Page
-TBD: Include link to shared schedule wiki page below.
+
+[Final Project Assignment Schedule](Final-Project-Assignment-Schedule-Page-Tempate.md)
