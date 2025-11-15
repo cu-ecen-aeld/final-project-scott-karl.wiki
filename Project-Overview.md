@@ -82,9 +82,9 @@ See the [Previously Discussed Content](#previously-discussed-content) section fo
 
 # Source Code Organization
 
-The Yocto build system and project wiki will be hosted in this repository: [final-project-scott-karl](https://github.com/cu-ecen-aeld/final-project-scott-karl)
+The Yocto build system and project wiki will be hosted in [final-project-scott-karl](https://github.com/cu-ecen-aeld/final-project-scott-karl)
 
-All application implementations will be hosted in the repository: [assignments-3-and-later-skarl1192](https://github.com/cu-ecen-aeld/assignments-3-and-later-skarl1192), which will contain:
+All application implementations will be hosted in [assignments-3-and-later-skarl1192](https://github.com/cu-ecen-aeld/assignments-3-and-later-skarl1192), which will contain:
 
 - Windows Client application
 - Raspberry Pi server application
@@ -97,4 +97,4 @@ No additional repositories will be used.
 
 # Schedule Page
 
-[Final Project Assignment Schedule](Final-Project-Assignment-Schedule-Page-Tempate.md)
+[Final Project Schedule](https://github.com/users/scott-karl/projects/1)
