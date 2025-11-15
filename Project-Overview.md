@@ -101,7 +101,7 @@ This is not a group project.
 
 ### Team project members
 
-- **Scott Karl**: Signle team member responsible for all aspects of the project including design, implementation, testing, and documentation.
+- **Scott Karl**: Single team member responsible for all aspects of the project including design, implementation, testing, and documentation.
 
 ## Schedule Page
 
