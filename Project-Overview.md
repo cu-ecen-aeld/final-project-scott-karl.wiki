@@ -95,14 +95,14 @@ The Yocto build recipes in the final-project repository will reference the imple
 
 No additional repositories will be used.
 
-## Group Overview
+# Group Overview
 
 This is not a group project.
 
-### Team project members
+## Team project members
 
 - **Scott Karl**: Single team member responsible for all aspects of the project including design, implementation, testing, and documentation.
 
-## Schedule Page
+# Schedule Page
 
 [Final Project Schedule](https://github.com/users/scott-karl/projects/1)
