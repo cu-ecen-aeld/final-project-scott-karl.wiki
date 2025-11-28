@@ -69,6 +69,7 @@ These components were covered in previous assignments/lectures. The socket serve
 ## Content Discussed in Class
 
 - User-space server application communicating with a pure character-device kernel module (which doesn't control hardware)
+- Device trees
 
 ## New Content Not Yet Discussed in Class
 
