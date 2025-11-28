@@ -5,7 +5,7 @@
 This project builds upon previous `Advanced Embedded Linux Development Specialization` coursework to create a complete communication pipeline from a remote client to an LCD display. Key goals include:
 
 - Implement an end-to-end system where a remote client sends strings that are displayed on an I2C LCD connected to the Raspberry Pi
-- Develop a custom I2C display kernel driver with actual hardware communication using supported commands from the LCD's datasheet (set address, write byte operations)
+- Develop a custom I2C display kernel driver with actual hardware communication using supported commands from the LCD's datasheet for writing characters, clearing the screen, turning on/off the backlight, etc...)
 - Create a Windows client application that interfaces with the Raspberry Pi server
 
 ## System Block Diagram
@@ -24,7 +24,7 @@ graph LR
         end
         
         subgraph KernelSpace["Kernel Space"]
-            CharDev["Char Device Driver"]
+            CharDev["Char Device Driver (Initial Test)"]
             I2CDev["I2C Device Driver"]
         end
         
@@ -36,7 +36,7 @@ graph LR
     
     ClientApp -->|TCP/IP| UserServer
     UserServer --> CharDev
-    CharDev --> I2CDev
+    UserServer --> I2CDev
     I2CDev -->|I2C Protocol| I2CBus
     I2CBus --> LCD
 ```
@@ -62,17 +62,17 @@ This project leverages work from my previous class assignments, specifically fro
 - **User-space server application**: Socket-based server for accepting client connections and handling data transmission
 - **aesdchar character device kernel module**: Character device driver for interfacing between user space and kernel space
 
-These components were covered in previous assignments/lectures. Both the socket server and character device kernel module will be modified to support this project's goals.
+These components were covered in previous assignments/lectures. The socket server will be modified to support this project's goals by communicating between the Client App running on Windows and the new I2C device driver. The character device kernel module will be used for initial testing of the RPi 5 setup and will not be modified.
 
 # New Content
 
 ## Content Discussed in Class
 
-- User-space server application communicating with character-device kernel module
+- User-space server application communicating with a pure character-device kernel module (which doesn't control hardware)
 
 ## New Content Not Yet Discussed in Class
 
-- **I2C Bus Communication & Display Driver Development**: Custom kernel driver for interfacing with I2C LCD hardware
+- **I2C Bus Communication & Display Driver Development**: Custom kernel driver for interfacing with I2C LCD hardware, which includes I2C bus communication and controling a hardware peripheral
 - **Windows Client Application**:Cross-platform client development for connecting to the embedded server
 - **Complete Hardware I/O Pipeline**: Full integration from network socket through kernel space to physical hardware output
 
