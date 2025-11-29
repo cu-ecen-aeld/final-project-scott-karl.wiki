@@ -70,6 +70,7 @@ These components were covered in previous assignments/lectures. The socket serve
 
 - User-space server application communicating with a pure character-device kernel module (which doesn't control hardware)
 - Device trees
+- Using Yocto to create a custom Linux image
 
 ## New Content Not Yet Discussed in Class
 
