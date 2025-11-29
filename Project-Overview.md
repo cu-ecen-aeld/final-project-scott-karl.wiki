@@ -14,7 +14,7 @@ This project builds upon previous `Advanced Embedded Linux Development Specializ
 
 ```mermaid
 graph LR
-    Keyboard["Keyboard (User Input)"]
+    Keyboard["Keyboard<br/>(User Input)"]
 
     subgraph Windows["Windows Computer"]
         ClientApp["Client App"]
