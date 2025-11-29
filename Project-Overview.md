@@ -4,7 +4,7 @@
 
 This project builds upon previous `Advanced Embedded Linux Development Specialization` coursework to create a complete communication pipeline from a remote client to an LCD display. Key goals include:
 
-- Implement an end-to-end system where a remote client sends strings that are displayed on an I2C LCD connected to the Raspberry Pi
+- Implement an end-to-end system where a remote client accepts keyboard input and sends strings that are displayed on an I2C LCD connected to the Raspberry Pi
 - Develop a custom I2C display kernel driver with actual hardware communication using supported commands from the LCD's datasheet for writing characters, clearing the screen, turning on/off the backlight, etc...)
 - Create a Windows client application that interfaces with the Raspberry Pi server
 
@@ -14,6 +14,8 @@ This project builds upon previous `Advanced Embedded Linux Development Specializ
 
 ```mermaid
 graph LR
+    Keyboard["Keyboard"]
+
     subgraph Windows["Windows Computer"]
         ClientApp["Client App"]
     end
@@ -34,6 +36,7 @@ graph LR
         end
     end
     
+    Keyboard --> ClientApp
     ClientApp -->|TCP/IP| UserServer
     UserServer --> CharDev
     UserServer --> I2CDev
