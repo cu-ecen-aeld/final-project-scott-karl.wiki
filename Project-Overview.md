@@ -14,7 +14,7 @@ This project builds upon previous `Advanced Embedded Linux Development Specializ
 
 ```mermaid
 graph LR
-    Keyboard["Keyboard"]
+    Keyboard["Keyboard (User Input)"]
 
     subgraph Windows["Windows Computer"]
         ClientApp["Client App"]
@@ -26,7 +26,7 @@ graph LR
         end
         
         subgraph KernelSpace["Kernel Space"]
-            CharDev["Char Device Driver (Initial Test)"]
+            CharDev["Char Device Driver (For Initial Testing)"]
             I2CDev["I2C Device Driver"]
         end
         
