@@ -26,7 +26,7 @@ graph LR
         end
         
         subgraph KernelSpace["Kernel Space"]
-            CharDev["Char Device Driver (For Initial Testing)"]
+            CharDev["Char Device Driver<br/>(For Initial Testing)"]
             I2CDev["I2C Device Driver"]
         end
         
