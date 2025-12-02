@@ -116,5 +116,5 @@ This is not a group project.
 
 # Student Video Demos
 
-[Final Project Video]https://github.com/cu-ecen-aeld/final-project-scott-karl/wiki/Scott's-Final-Project-Video
+[Final Project Video](https://github.com/cu-ecen-aeld/final-project-scott-karl/wiki/Scott's-Final-Project-Video)
 
