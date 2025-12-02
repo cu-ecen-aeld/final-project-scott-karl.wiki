@@ -113,3 +113,8 @@ This is not a group project.
 # Schedule Page
 
 [Final Project Schedule](https://github.com/users/scott-karl/projects/1)
+
+# Student Video Demos
+
+[Final Project Video]https://github.com/cu-ecen-aeld/final-project-scott-karl/wiki/Scott's-Final-Project-Video
+
